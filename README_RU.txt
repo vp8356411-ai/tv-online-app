@@ -1,7 +1,8 @@
 ТВ онлайн — PWA
 
 Загрузите ВСЁ содержимое этой папки в корень репозитория GitHub Pages:
-index.html, manifest.webmanifest, sw.js и папку icons целиком.
+index.html, manifest.webmanifest, sw.js и файлы иконок
+apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png.
 Не переименовывайте index.html и не загружайте только один файл.
 Затем откройте опубликованный HTTPS-адрес сайта.
 
