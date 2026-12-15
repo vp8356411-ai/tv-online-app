@@ -1,0 +1,45 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.vp8356411.tvonline"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.vp8356411.tvonline"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir(layout.buildDirectory.dir("generated/web-assets"))
+            res.srcDir(layout.buildDirectory.dir("generated/web-res"))
+        }
+    }
+}
+
+def repoRoot = rootProject.projectDir.parentFile
+
+tasks.register("copyWebAssets", Copy) {
+    from(repoRoot) {
+        include "index.html", "manifest.webmanifest", "sw.js",
+                "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+                "apple-touch-icon.png"
+    }
+    into(layout.buildDirectory.dir("generated/web-assets"))
+}
+
+tasks.register("copyAppIcon", Copy) {
+    from(new File(repoRoot, "icon-192.png")) {
+        rename { "tv_icon.png" }
+    }
+    into(layout.buildDirectory.dir("generated/web-res/drawable-nodpi"))
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("copyWebAssets", "copyAppIcon")
+}
